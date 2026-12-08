@@ -21,5 +21,8 @@ endif
 ifeq ($(SYNX_DEVICETREE_ROOT),)
 SYNX_DEVICETREE_ROOT := $(src)
 endif
-%.dtbo: %.dts
+# scripts/Makefile.dtbs is included after this file, so define the compiler
+# here to make it a prerequisite of the fallback rule below.
+DTC ?= $(objtree)/scripts/dtc/dtc
+%.dtbo: %.dts $(DTC) FORCE
 	$(call if_changed_dep,dtc)
