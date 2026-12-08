@@ -1248,7 +1248,12 @@ endif
 
 # Keep the inline dtb.img within vendor_boot: elden ships only sun bases
 # and its complete board overlay, not the reference-board combinations.
+# VM builds keep the sun lists declared above.
+ifeq ($(CONFIG_ARCH_SUN),y)
+ifneq ($(CONFIG_ARCH_QTI_VM),y)
 dtb-y := $(SUN_BASE_DTB) $(SUN_APQ_BASE_DTB) $(ELDEN_BOARDS)
+endif
+endif
 
 always-y        := $(dtb-y)
 subdir-y        := $(dts-dirs)
