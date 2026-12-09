@@ -7,7 +7,6 @@
 
 &ipa_hw {
         /delete-property/ qcom,use-64-bit-dma-mask;
-        /delete-property/ qcom,ipa-uc-holb-monitor;
         qcom,interconnect,num-cases = <5>;
         qcom,interconnect,num-paths = <3>;
         qcom,ipa-wdi-opt-dpath;
@@ -65,7 +64,7 @@
         qcom,additional-mapping =
         /* modem tables in IMEM */
                 <0x14683000 0x14683000 0x2000>;
-        qcom,ipa-q6-smem-size = <102400>;
+        qcom,ipa-q6-smem-size = <55296>;
 };
 
 &ipa_smmu_uc {
