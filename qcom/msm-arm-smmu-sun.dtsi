@@ -17,7 +17,9 @@
 		ranges;
 		dma-coherent;
 
-		power-domains = <&gpucc GPU_CC_CX_GDSC>;
+		/* Keep DDR vote while GDSC is on and CPU enters cpuidle */
+		power-domains = <&gpucc GPU_CC_CX_SMMU_GDSC>;
+		interconnects = <&gem_noc MASTER_GPU_TCU &mc_virt SLAVE_EBI1>;
 
 		clocks = <&gpucc GPU_CC_HLOS1_VOTE_GPU_SMMU_CLK>;
 		clock-names =
