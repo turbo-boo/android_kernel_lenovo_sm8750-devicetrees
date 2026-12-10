@@ -1,4 +1,25 @@
 // SPDX-License-Identifier: GPL-2.0-only
+
+&cam_sensor_active_rst0 {
+	mux {
+		pins = "gpio11";
+	};
+
+	config {
+		pins = "gpio11";
+	};
+};
+
+&cam_sensor_suspend_rst0 {
+	mux {
+		pins = "gpio11";
+	};
+
+	config {
+		pins = "gpio11";
+	};
+};
+
 /* stock fragment@84 */
 &soc {
 
