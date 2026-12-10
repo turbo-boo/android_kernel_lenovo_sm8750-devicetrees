@@ -40,6 +40,8 @@
 	#cooling-cells = <0x2>;
 	qcom,wireless-fw-name = "idt9418.bin";
 	qcom,ship-mode-immediate;
+	lenovo,usb1-overtemp-gpios = <&tlmm 3 0>;
+	lenovo,usb2-overtemp-gpios = <&pm8550_gpios 1 0>;
 };
 
 /* stock fragment@29 */
