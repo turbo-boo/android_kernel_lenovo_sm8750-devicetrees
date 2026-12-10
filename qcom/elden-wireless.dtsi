@@ -148,12 +148,18 @@
 &pcie0_rp {
 
 	cnss_pci0: cnss_pci0 {
-		memory-region = <&cnss_wlan_mem &cnss_pci0_iommu_region_partition>;
+		memory-region = <&cnss_wlan_mem
+				 &cnss_pci0_iommu_region_partition
+				 &cnss_pci0_target_local_hole>;
 		qcom,iommu-group = <&cnss_audio_iommu_group0>;
 		reg = <0x0 0x0 0x0 0x0 0x0>;
 
 		cnss_pci0_iommu_region_partition: cnss_pci0_iommu_region_partition {
 			iommu-addresses = <&cnss_pci0 0x0 0x0 0x0 0x0 0x18000000 &cnss_pci0 0x0 0x0 0xb0000000 0x0 0x50000000>;
+		};
+
+		cnss_pci0_target_local_hole: cnss_pci0_target_local_hole {
+			iommu-addresses = <&cnss_pci0 0x0 0x0 0x3f010000 0x0 0x8000>;
 		};
 	};
 };
