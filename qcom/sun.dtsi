@@ -2298,6 +2298,7 @@
 	qcom_ramoops {
 		compatible = "qcom,ramoops";
 		memory-region = <&ramoops_mem>;
+		console-size = <0x200000>;
 		pmsg-size = <0x200000>;
 		mem-type = <2>;
 	};
