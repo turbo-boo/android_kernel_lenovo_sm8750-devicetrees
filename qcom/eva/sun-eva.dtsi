@@ -8,6 +8,7 @@
 		compatible = "qcom,msm-cvp", "qcom,sun-cvp";
 		status = "ok";
 		reg = <0xab00000 0x100000>;
+		soc_ver = <0x10000>;
 		interrupts = <GIC_SPI 94 IRQ_TYPE_LEVEL_HIGH>, <GIC_SPI 95 IRQ_TYPE_LEVEL_HIGH>;
 
 		/* LLCC Cache */
