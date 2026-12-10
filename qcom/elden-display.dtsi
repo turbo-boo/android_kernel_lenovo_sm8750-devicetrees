@@ -1,4 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
+
+#include <dt-bindings/clock/qcom,dispcc-sun.h>
+
 /* stock fragment@57 */
 &soc {
 
@@ -5705,7 +5708,8 @@
 
 	mdss_dsi0: qcom,mdss_dsi_ctrl0@ae94000 {
 		clock-names = "byte_clk", "byte_clk_rcg", "byte_intf_clk", "pixel_clk", "pixel_clk_rcg", "esync_clk", "osc_clk", "esc_clk", "xo";
-		clocks = <&dispcc 0x8 &dispcc 0x9 &dispcc 0xb &dispcc 0x46 &dispcc 0x47 &dispcc 0x0 &dispcc 0x0 &dispcc 0x3c &rpmhcc 0x0>;
+		clocks = <&dispcc 0x8 &dispcc 0x9 &dispcc 0xb &dispcc 0x46 &dispcc 0x47
+			  &dispcc 0x0 &dispcc_mx DISP_CC_OSC_CLK &dispcc 0x3c &rpmhcc 0x0>;
 		qcom,split-link-supported;
 		vdda-1p2-supply = <&L3G>;
 		interrupts = <0x4 0x0>;
@@ -5734,7 +5738,8 @@
 
 	mdss_dsi1: qcom,mdss_dsi_ctrl1@ae96000 {
 		clock-names = "byte_clk", "byte_clk_rcg", "byte_intf_clk", "pixel_clk", "pixel_clk_rcg", "esync_clk", "osc_clk", "esc_clk", "xo";
-		clocks = <&dispcc 0xc &dispcc 0xd &dispcc 0xf &dispcc 0x48 &dispcc 0x49 &dispcc 0x2 &dispcc 0x0 &dispcc 0x3e &rpmhcc 0x0>;
+		clocks = <&dispcc 0xc &dispcc 0xd &dispcc 0xf &dispcc 0x48 &dispcc 0x49
+			  &dispcc 0x2 &dispcc_mx DISP_CC_OSC_CLK &dispcc 0x3e &rpmhcc 0x0>;
 		qcom,split-link-supported;
 		vdda-1p2-supply = <&L3G>;
 		interrupts = <0x5 0x0>;
